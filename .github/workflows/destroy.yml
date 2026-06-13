@@ -1,4 +1,4 @@
-name: Destroy — usa-project-usa-project
+name: Destroy — usa-project-usa-project-usa-project
 
 on:
   workflow_dispatch:
