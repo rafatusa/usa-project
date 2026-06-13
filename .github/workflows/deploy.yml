@@ -23,6 +23,17 @@ jobs:
           node-version: '20'
       - run: npm install
       - run: npm test --if-present
+      - name: Run Karma Coverage
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Generate Karma Coverage Report
+        run: |
+          npm install
+          npx karma start --single-run --browsers ChromeHeadless
+          echo "Coverage report generated at coverage/index.html"
+        env:
+          CI: true
 
   provision:
     name: Provision EC2 (Terraform)
@@ -163,4 +174,3 @@ jobs:
           done
           curl -sf http://${{ needs.provision.outputs.server_ip }}${HEALTH_PATH} \
             || { echo "ERROR: ${HEALTH_PATH} returned non-2xx after all retries — deploy failed"; exit 1; }
-
